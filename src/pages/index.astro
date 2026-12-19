@@ -60,44 +60,58 @@ const featuredItems = featuredPosts.map(post => ({
       id="hero"
       class="border-border relative border-b pt-12 pb-10 sm:pt-16 sm:pb-12"
     >
-      <h1
-        class="hero-line hero-line--title max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl"
-      >
-        Software notes from a certified cheapskate.
-      </h1>
-      <p
-        class="hero-line hero-line--lede text-muted-foreground mt-5 max-w-2xl text-base text-pretty sm:text-lg"
-      >
-        Short, practical notes from debugging real problems, exploring developer
-        tools, and shipping side projects.
-      </p>
       <div
-        class="hero-actions mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium"
+        class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
       >
-        <a
-          href={getRelativeLocaleUrl(locale, "about")}
-          class="hero-link text-accent inline-flex items-center gap-1"
-        >
-          <span class="hero-link-label">About me</span>
-          <IconArrowRight
-            aria-hidden="true"
-            class="inline-block size-4 rtl:-rotate-180"
-          />
-        </a>
-        <a
-          href={rssUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hero-link text-accent inline-flex items-center gap-1.5"
-        >
-          <IconRss
-            aria-hidden="true"
-            class="stroke-accent size-4 stroke-2 rtl:-rotate-90"
-          />
-          <span class="hero-link-label">
-            RSS feed<span class="sr-only"> (opens in new tab)</span>
-          </span>
-        </a>
+        <div class="min-w-0">
+          <h1
+            class="hero-line hero-line--title max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl"
+          >
+            Software notes from a certified cheapskate.
+          </h1>
+          <p
+            class="hero-line hero-line--lede text-muted-foreground mt-5 max-w-2xl text-base text-pretty sm:text-lg"
+          >
+            Short, practical notes from debugging real problems, exploring
+            developer tools, and shipping side projects.
+          </p>
+          <div
+            class="hero-actions mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium"
+          >
+            <a
+              href={getRelativeLocaleUrl(locale, "about")}
+              class="hero-link text-accent inline-flex items-center gap-1"
+            >
+              <span class="hero-link-label">About me</span>
+              <IconArrowRight
+                aria-hidden="true"
+                class="inline-block size-4 rtl:-rotate-180"
+              />
+            </a>
+            <a
+              href={rssUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-link text-accent inline-flex items-center gap-1.5"
+            >
+              <IconRss
+                aria-hidden="true"
+                class="stroke-accent size-4 stroke-2 rtl:-rotate-90"
+              />
+              <span class="hero-link-label">
+                RSS feed<span class="sr-only"> (opens in new tab)</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <img
+          src={getAssetPath("hero.gif")}
+          alt=""
+          aria-hidden="true"
+          width="302"
+          height="287"
+          class="border-border bg-background h-auto w-32 flex-none rotate-2 self-end border p-1 shadow-[4px_4px_0_0_var(--border)] transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none sm:w-40 sm:self-end"
+        />
       </div>
     </section>
 

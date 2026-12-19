@@ -1,0 +1,125 @@
+---
+// Full-page static paper texture rendered with Paper Shaders.
+// Purely decorative and theme-aware; falls back to the CSS background if WebGL is unavailable.
+---
+
+<div
+  id="paper-texture"
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0"
+>
+</div>
+
+<style>
+  #paper-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import {
+    ShaderMount,
+    ShaderFitOptions,
+    getShaderColorFromString,
+    getShaderNoiseTexture,
+    paperTextureFragmentShader,
+  } from "@paper-design/shaders";
+
+  function withAlpha(color: string, alpha: number): string {
+    const hex = color.replace(/^#/, "");
+    if (/^[0-9a-f]{6}$/i.test(hex)) {
+      const a = Math.round(alpha * 255)
+        .toString(16)
+        .padStart(2, "0");
+      return `#${hex}${a}`;
+    }
+    return color;
+  }
+
+  function getUniforms(isDark: boolean, aspectRatio: number) {
+    const styles = getComputedStyle(document.documentElement);
+    const background =
+      styles.getPropertyValue("--background").trim() || "#f6f5dd";
+    const foreground =
+      styles.getPropertyValue("--foreground").trim() || "#16241e";
+
+    return {
+      u_isImage: false,
+      u_colorBack: getShaderColorFromString(background),
+      u_colorPaper: getShaderColorFromString(background),
+      u_colorShadow: getShaderColorFromString(
+        withAlpha(foreground, isDark ? 0.16 : 0.12)
+      ),
+      u_blending: 1,
+      u_distortion: 0,
+      u_clip: false,
+      u_angle: 300,
+      u_seed: 4,
+      u_roughness: isDark ? 0.5 : 0.48,
+      u_roughnessSize: 0.5,
+      u_roughnessRows: 0.15,
+      u_fiber: 0.4,
+      u_fiberSize: 0.5,
+      u_folds: 0.35,
+      u_foldSizeX: 0.8,
+      u_foldSizeY: 1,
+      u_foldOffsetX: 0,
+      u_foldOffsetY: 0,
+      u_wrinkles: 0.35,
+      u_wrinkleSize: 0.65,
+      u_crumples: 0,
+      u_crumpleCount: 6,
+      u_drops: 0.2,
+      u_noiseTexture: getShaderNoiseTexture(),
+      u_fit: ShaderFitOptions.cover,
+      u_scale: 1,
+      u_rotation: 0,
+      u_offsetX: 0,
+      u_offsetY: 0,
+      u_originX: 0.5,
+      u_originY: 0.5,
+      u_worldWidth: 0,
+      u_worldHeight: 0,
+      // PaperTexture's vertex shader needs the sheet aspect ratio to avoid collapsing its UVs.
+      u_imageAspectRatio: aspectRatio,
+    };
+  }
+
+  function mountPaperTexture() {
+    const element = document.querySelector<HTMLElement>("#paper-texture");
+    if (!element) return;
+
+    const isDark = () => document.documentElement.dataset.theme === "dark";
+    const getAspectRatio = () =>
+      element.clientWidth / element.clientHeight || 1;
+
+    let mount: ShaderMount;
+    try {
+      mount = new ShaderMount(
+        element,
+        paperTextureFragmentShader,
+        getUniforms(isDark(), getAspectRatio()),
+        undefined,
+        0
+      );
+    } catch {
+      return;
+    }
+
+    new MutationObserver(() => {
+      mount.setUniforms(getUniforms(isDark(), getAspectRatio()));
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    new ResizeObserver(() => {
+      mount.setUniforms({ u_imageAspectRatio: getAspectRatio() });
+    }).observe(element);
+  }
+
+  mountPaperTexture();
+</script>
