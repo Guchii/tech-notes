@@ -1,4 +1,4 @@
-# Tech Notes
+# Shivom's Technical Notes
 
 Personal tech blog built with [AstroPaper](https://github.com/satnaing/astro-paper), [Pages CMS](https://pagescms.org/) and GitHub Pages.
 

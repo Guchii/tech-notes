@@ -29,9 +29,4 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: siteData.socials,
-  shareLinks: [
-    { name: "x", url: "https://x.com/intent/post?url=" },
-    { name: "telegram", url: "https://t.me/share/url?url=" },
-    { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
-  ],
 });

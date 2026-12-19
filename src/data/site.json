@@ -1,18 +1,14 @@
 {
-  "title": "Tech Notes",
-  "description": "Practical notes on software engineering, developer tools and side projects.",
-  "author": "Your Name",
-  "profile": "https://github.com/username",
+  "title": "Shivom's Technical Notes",
+  "description": "Notes on software engineering, developer tools and side projects.",
+  "author": "Shivom",
+  "profile": "https://github.com/Guchii",
   "lang": "en",
   "timezone": "UTC",
   "socials": [
     {
       "name": "github",
-      "url": "https://github.com/username"
-    },
-    {
-      "name": "mail",
-      "url": "mailto:you@example.com"
+      "url": "https://github.com/Guchii"
     }
   ]
 }

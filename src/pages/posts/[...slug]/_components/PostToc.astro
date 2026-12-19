@@ -34,12 +34,7 @@ const items = buildTocTree(headings);
 }
 
 <script>
-  let cleanup: (() => void) | undefined;
-
   function initToc() {
-    cleanup?.();
-    cleanup = undefined;
-
     const links = Array.from(
       document.querySelectorAll<HTMLAnchorElement>(
         "[data-toc-nav] a[href^='#']"
@@ -105,17 +100,9 @@ const items = buildTocTree(headings);
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
     update();
-
-    cleanup = () => {
-      backToTop?.removeEventListener("click", scrollToTop);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
   }
 
-  document.addEventListener("astro:page-load", initToc);
-  document.addEventListener("astro:before-swap", () => cleanup?.());
+  initToc();
 </script>
 
 <style is:global>

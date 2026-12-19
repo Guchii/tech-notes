@@ -2,16 +2,15 @@
 title: Hello, world
 description: A short introduction to this blog and what you can expect to find here.
 pubDatetime: 2026-12-10T09:00:00+00:00
-featured: true
 draft: false
 tags:
   - meta
   - astro
 ogImage: ../../assets/uploads/welcome-cover.png
-ogImageAlt: Abstract gradient cover image for the Tech Notes blog
+ogImageAlt: Minimal cover image for Shivom's Technical Notes
 ---
 
-Welcome to **Tech Notes** — a place for practical write-ups on software engineering, developer tools and side projects.
+Welcome to **Shivom's Technical Notes**, a place for practical write-ups on software engineering, developer tools and side projects.
 
 This site is generated with [Astro](https://astro.build/) using the AstroPaper theme, edited in the browser with [Pages CMS](https://pagescms.org/), stored in a public GitHub repository and hosted for free on GitHub Pages.
 
@@ -23,7 +22,7 @@ Posts will usually be short, practical and example-driven:
 - Walkthroughs for tools and workflows
 - Small experiments and lessons learned
 
-![Abstract gradient cover image with the title Tech Notes](../../assets/uploads/welcome-cover.png)
+![Minimal cover image with the title Shivom's Technical Notes](../../assets/uploads/welcome-cover.png)
 
 ## Built to stay simple
 

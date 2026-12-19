@@ -54,12 +54,7 @@ const items = withToc ? buildTocTree(headings) : [];
 }
 
 <script>
-  let cleanup: (() => void) | undefined;
-
   function initPostFab() {
-    cleanup?.();
-    cleanup = undefined;
-
     const root = document.documentElement;
     const fab = document.getElementById("post-fab");
     const button = fab?.querySelector<HTMLButtonElement>("button");
@@ -133,19 +128,9 @@ const items = withToc ? buildTocTree(headings) : [];
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
     update();
-
-    cleanup = () => {
-      button.removeEventListener("click", onButtonClick);
-      document.removeEventListener("click", onDocClick);
-      popover?.removeEventListener("toggle", onToggle);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
   }
 
-  document.addEventListener("astro:page-load", initPostFab);
-  document.addEventListener("astro:before-swap", () => cleanup?.());
+  initPostFab();
 </script>
 
 <style is:global>
