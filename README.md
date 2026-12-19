@@ -1,5 +1,7 @@
 # Tech Notes — AstroPaper + Pages CMS + GitHub Pages
 
+**Live site:** <https://guchii.github.io/tech-notes/> · **Repository:** <https://github.com/Guchii/tech-notes> · **Pages CMS:** <https://app.pagescms.org/github/Guchii/tech-notes>
+
 A complete, **$0 to operate** personal tech blog:
 
 - **Static site:** [Astro](https://astro.build/) using the open-source **AstroPaper** theme
@@ -118,9 +120,16 @@ SITE_URL=https://username.github.io BASE_PATH=/blog npx pnpm@11.3.0 build
 
 ---
 
-## 4. One-time GitHub setup (manual steps)
+## 4. GitHub repository and Pages setup
 
-You must create the repository and enable Pages yourself; nothing in this project creates a GitHub repository or changes account settings.
+This repository is already published and deployed:
+
+- **Repository:** <https://github.com/Guchii/tech-notes> (public)
+- **Pages source:** **Settings → Pages → Build and deployment → Source: GitHub Actions**
+- **Live site:** <https://guchii.github.io/tech-notes/>
+- The initial push to `main` triggered the **Deploy to GitHub Pages** workflow and deployed successfully. Future pushes to `main` (including Pages CMS saves) redeploy automatically.
+
+To recreate the same setup from scratch on another account:
 
 1. **Create a public GitHub repository** (for example `blog`, or `USERNAME.github.io` for a root user site). GitHub Pages on the free plan requires a public repository.
 2. **Push this repository** to GitHub:
@@ -133,10 +142,11 @@ You must create the repository and enable Pages yourself; nothing in this projec
 3. **Enable GitHub Pages with GitHub Actions:**
    - Repository → **Settings** → **Pages**
    - Under **Build and deployment** → **Source**, choose **GitHub Actions**.
+   - Or with the GitHub CLI: `gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow`
 4. **Check the deployment:** open the **Actions** tab and wait for the **Deploy to GitHub Pages** workflow (triggered by the push to `main`) to finish.
 5. Your site will be available at:
    - `https://OWNER.github.io/` if the repository is named `OWNER.github.io`
-   - `https://OWNER.github.io/REPO/` for any other repository name
+   - `https://OWNER.github.io/REPO/` for any other repository name (here: `https://guchii.github.io/tech-notes/`)
 
 No repository secrets are required. The workflow derives `SITE_URL` and `BASE_PATH` automatically from the repository name:
 
@@ -153,9 +163,11 @@ Pages CMS is configured by the committed [`.pages.yml`](./.pages.yml) file. It u
 
 ### Authentication and first connection
 
+> **Remaining manual step:** the GitHub repository and Pages deployment are already set up. You only need to connect Pages CMS in your browser (the GitHub App installation requires your GitHub login).
+
 1. Go to <https://app.pagescms.org> and **sign in with GitHub**.
-2. When prompted, **install the Pages CMS GitHub App** on your GitHub account (or organization) and grant it access to the blog repository.
-3. Select the repository from the project list.
+2. When prompted, **install the Pages CMS GitHub App** on your GitHub account (or organization) and grant it access to the `Guchii/tech-notes` repository.
+3. Select the `Guchii/tech-notes` repository from the project list (shortcut: <https://app.pagescms.org/github/Guchii/tech-notes>).
 4. Pages CMS reads `.pages.yml` from the default branch and shows the **Blog posts**, **About page**, **Site settings** and **Media** sections.
 
 Managers sign in with GitHub and need write access to the repository. Pages CMS also supports inviting collaborators by email from the project settings (features depend on the Pages CMS plan; the free hosted tier is sufficient for a single owner/manager).

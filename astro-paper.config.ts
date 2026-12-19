@@ -4,7 +4,7 @@ import siteData from "./src/data/site.json";
 export default defineAstroPaperConfig({
   site: {
     // Set automatically in GitHub Actions. Used as the local fallback.
-    url: process.env.SITE_URL ?? "https://username.github.io",
+    url: process.env.SITE_URL ?? "https://guchii.github.io",
     title: siteData.title,
     description: siteData.description,
     author: siteData.author,
