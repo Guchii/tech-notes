@@ -2,6 +2,7 @@
 title: Hello, world
 description: A short introduction to this blog and what you can expect to find here.
 pubDatetime: 2026-12-10T09:00:00+00:00
+featured: true
 draft: false
 tags:
   - meta

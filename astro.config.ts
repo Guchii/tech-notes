@@ -70,13 +70,38 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Google Sans Flex",
+      cssVariable: "--font-google-sans-flex",
       provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      formats: ["woff2"],
+    },
+    {
+      name: "Noto Sans Devanagari",
+      cssVariable: "--font-noto-sans-devanagari",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      subsets: ["devanagari", "latin"],
+      formats: ["woff2"],
+    },
+    {
+      name: "ProFontIIx",
+      cssVariable: "--font-profont-iix",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/ProFontIIx.ttf"],
+            weight: 400,
+            style: "normal",
+          },
+        ],
+      },
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
     },
   ],
   env: {

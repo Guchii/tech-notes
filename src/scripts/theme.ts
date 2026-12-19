@@ -4,8 +4,10 @@ const DARK = "dark";
 
 function getPreferredTheme(): string {
   const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return DARK;
+  if (stored === LIGHT || stored === DARK) return stored;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+    ? DARK
+    : LIGHT;
 }
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
@@ -22,7 +24,17 @@ function reflect(): void {
   const root = document.firstElementChild;
   root?.setAttribute("data-theme", themeValue);
   root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+
+  const themeBtn = document.querySelector<HTMLButtonElement>("#theme-btn");
+  if (themeBtn) {
+    // Describe the action the button will take, not the current state.
+    const label =
+      themeValue === DARK
+        ? (themeBtn.dataset.labelLight ?? "Switch to light theme")
+        : (themeBtn.dataset.labelDark ?? "Switch to dark theme");
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.setAttribute("title", label);
+  }
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.

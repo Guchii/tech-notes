@@ -21,6 +21,7 @@ export interface UIStrings {
     editPage: string;
     previousPost: string;
     nextPost: string;
+    readingTime: string;
   };
   pagination: {
     prev: string;
@@ -60,6 +61,8 @@ export interface UIStrings {
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
+    switchToLightTheme: string;
+    switchToDarkTheme: string;
     searchPlaceholder: string;
     noResults: string;
     goToPreviousPage: string;

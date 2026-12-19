@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
@@ -8,8 +10,12 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import Datetime from "@/components/Datetime.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getReadingTime } from "@/utils/getReadingTime";
+import { getAssetPath } from "@/utils/withBase";
+import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
 const { posts: postsConfig } = config;
@@ -21,7 +27,25 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const shownRecent = recentPosts.slice(0, postsConfig.perIndex);
+const showAllPostsLink =
+  sortedPosts.length > featuredPosts.length + shownRecent.length;
 const homePath = getRelativeLocaleUrl(locale, "");
+const rssUrl = getAssetPath("rss.xml");
+
+const getCover = (ogImage: unknown): ImageMetadata | null =>
+  ogImage && typeof ogImage === "object" && "src" in ogImage
+    ? (ogImage as ImageMetadata)
+    : null;
+
+const featuredItems = featuredPosts.map(post => ({
+  href: getPostUrl(post.id, post.filePath, locale),
+  cover: getCover(post.data.ogImage),
+  readingTime: tplStr(t.post.readingTime, {
+    minutes: getReadingTime(post.body),
+  }),
+  data: post.data,
+}));
 ---
 
 <Layout>
@@ -34,41 +58,115 @@ const homePath = getRelativeLocaleUrl(locale, "");
   >
     <section
       id="hero"
-      class="border-border flex items-center justify-between gap-4 border-b pt-8 pb-6"
+      class="border-border relative border-b pt-12 pb-10 sm:pt-16 sm:pb-12"
     >
-      <h1 class="sr-only">{config.site.title}</h1>
-      <p>{config.site.description}</p>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block flex-none"
-        aria-label="RSS Feed"
-        title="RSS Feed"
+      <h1
+        class="hero-line hero-line--title max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl"
       >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+        Software notes from a certified cheapskate.
+      </h1>
+      <p
+        class="hero-line hero-line--lede text-muted-foreground mt-5 max-w-2xl text-base text-pretty sm:text-lg"
+      >
+        Short, practical notes from debugging real problems, exploring developer
+        tools, and shipping side projects.
+      </p>
+      <div
+        class="hero-actions mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium"
+      >
+        <a
+          href={getRelativeLocaleUrl(locale, "about")}
+          class="hero-link text-accent inline-flex items-center gap-1"
+        >
+          <span class="hero-link-label">About me</span>
+          <IconArrowRight
+            aria-hidden="true"
+            class="inline-block size-4 rtl:-rotate-180"
+          />
+        </a>
+        <a
+          href={rssUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-link text-accent inline-flex items-center gap-1.5"
+        >
+          <IconRss
+            aria-hidden="true"
+            class="stroke-accent size-4 stroke-2 rtl:-rotate-90"
+          />
+          <span class="hero-link-label">
+            RSS feed<span class="sr-only"> (opens in new tab)</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     {
-      featuredPosts.length > 0 && (
+      featuredItems.length > 0 && (
         <section
           id="featured"
           class:list={[
-            "pt-12 pb-6",
+            "pt-8 pb-6",
             { "border-border border-b": recentPosts.length > 0 },
           ]}
         >
-          <h2 class="text-2xl font-semibold tracking-wide">
+          <h2 class="flex items-baseline gap-2 text-xl font-semibold tracking-wide sm:text-2xl">
             {t.home.featured}
+            <span class="text-muted-foreground font-deva text-base font-normal sm:text-lg">
+              खास
+            </span>
           </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
+          <ul class="mt-4 space-y-4">
+            {featuredItems.map(({ href, cover, readingTime, data }) => (
+              <li>
+                <article>
+                  <a
+                    href={href}
+                    class="group border-border hover:border-accent/70 grid overflow-hidden border transition-colors sm:grid-cols-[1.15fr_1fr]"
+                  >
+                    {cover && (
+                      <div class="border-border overflow-hidden border-b sm:border-e sm:border-b-0">
+                        <Image
+                          src={cover}
+                          alt={data.ogImageAlt ?? ""}
+                          class="aspect-[1200/630] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none sm:aspect-auto"
+                        />
+                      </div>
+                    )}
+                    <div class="flex flex-col justify-center p-5 sm:p-6">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <Datetime
+                          pubDatetime={data.pubDatetime}
+                          modDatetime={data.modDatetime}
+                          timezone={data.timezone}
+                        />
+                        <span
+                          aria-hidden="true"
+                          class="text-muted-foreground/70"
+                        >
+                          ·
+                        </span>
+                        <span class="text-muted-foreground text-sm">
+                          {readingTime}
+                        </span>
+                      </div>
+                      <h3 class="text-accent mt-2 text-xl font-semibold text-balance decoration-dashed underline-offset-4 group-hover:underline sm:text-2xl">
+                        {data.title}
+                      </h3>
+                      <p class="text-muted-foreground mt-2 text-pretty">
+                        {data.description}
+                      </p>
+                      <span class="text-accent mt-4 inline-flex items-center gap-1 text-sm font-medium">
+                        Read post
+                        <IconArrowRight
+                          aria-hidden="true"
+                          class="inline-block size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-rotate-180"
+                        />
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              </li>
             ))}
           </ul>
         </section>
@@ -77,28 +175,155 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
+        <section id="recent-posts" class="pt-8 pb-2">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="flex items-baseline gap-2 text-xl font-semibold tracking-wide sm:text-2xl">
+              {t.home.recentPosts}
+              <span class="text-muted-foreground font-deva text-base font-normal sm:text-lg">
+                ताज़ा
+              </span>
+            </h2>
+            {showAllPostsLink && (
+              <LinkButton
+                href={getRelativeLocaleUrl(locale, "posts")}
+                class="text-accent text-sm font-medium"
+              >
+                {t.home.allPosts}
+                <IconArrowRight
+                  aria-hidden="true"
+                  class="inline-block size-4 rtl:-rotate-180"
+                />
+              </LinkButton>
+            )}
+          </div>
           <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+            {shownRecent.map(data => (
               <Card variant="h3" {...data} />
             ))}
           </ul>
         </section>
       )
     }
-
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  #hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line {
+      animation: hero-line-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+
+    .hero-line--title {
+      --hero-delay: 40ms;
+    }
+
+    .hero-line--lede {
+      --hero-delay: 160ms;
+    }
+
+    .hero-actions {
+      animation: hero-actions-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+    }
+
+    #hero::after {
+      animation: hero-hairline 1050ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+    }
+
+    .hero-link-label::after {
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  :dir(rtl) #hero::after {
+    transform-origin: right;
+  }
+
+  .hero-link-label {
+    position: relative;
+  }
+
+  .hero-link-label::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.3rem;
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--accent) 0 4px,
+      transparent 4px 8px
+    );
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  :dir(rtl) .hero-link-label::after {
+    transform-origin: right;
+  }
+
+  .hero-link:hover .hero-link-label::after,
+  .hero-link:focus-visible .hero-link-label::after {
+    transform: scaleX(1);
+  }
+
+  @keyframes hero-line-in {
+    from {
+      clip-path: inset(0 -0.15em 100% -0.15em);
+      opacity: 0;
+      transform: translateY(0.55em);
+    }
+
+    to {
+      clip-path: inset(0 -0.15em -0.15em -0.15em);
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-actions-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-hairline {
+    0% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+
+    70% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+</style>
 
 <script>
   const indexLayout = (document.querySelector("#main-content") as HTMLElement)

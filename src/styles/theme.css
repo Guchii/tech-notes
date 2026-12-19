@@ -7,7 +7,9 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: var(--font-google-sans-flex);
+  --font-mono: var(--font-profont-iix);
+  --font-deva: var(--font-noto-sans-devanagari);
 }
 
 /* Light theme values (Osaka Jade cream and jade) */
