@@ -1,0 +1,128 @@
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/posts
+    subfolders: false
+    filename:
+      template: '{primary}.md'
+      field: true
+    view:
+      fields: [title, pubDatetime, draft, tags]
+      primary: title
+      default: { sort: pubDatetime, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: Short summary used in listings, RSS and search engine descriptions.
+      - name: pubDatetime
+        label: Published at
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: UTC
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: modDatetime
+        label: Last modified at
+        type: date
+        description: Optional. Update when you make significant changes to the post.
+        options:
+          time: true
+          timezone: UTC
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Draft posts are excluded from the site, listings, RSS, sitemap and search.
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        default: [others]
+      - name: ogImage
+        label: Cover image
+        type: image
+        description: Used as the post's social share image. Uploads are stored in src/assets/uploads and optimized by Astro.
+        options:
+          extensions: [jpg, jpeg, png, webp, gif, avif]
+      - name: ogImageAlt
+        label: Cover image alt text
+        type: string
+        description: Describe the cover image for assistive technology and social previews.
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: author
+        type: string
+        required: true
+      - name: profile
+        label: Author profile URL
+        type: string
+      - name: lang
+        label: Language code
+        type: string
+        default: en
+      - name: timezone
+        label: Timezone (IANA)
+        type: string
+        default: UTC
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Icon
+            type: select
+            required: true
+            options:
+              values: [github, x, linkedin, mail, facebook, telegram, whatsapp, pinterest]
+          - name: url
+            type: string
+            required: true
+
+settings:
+  content:
+    merge: true

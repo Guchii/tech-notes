@@ -1,0 +1,18 @@
+{
+  "title": "Tech Notes",
+  "description": "Practical notes on software engineering, developer tools and side projects.",
+  "author": "Your Name",
+  "profile": "https://github.com/username",
+  "lang": "en",
+  "timezone": "UTC",
+  "socials": [
+    {
+      "name": "github",
+      "url": "https://github.com/username"
+    },
+    {
+      "name": "mail",
+      "url": "mailto:you@example.com"
+    }
+  ]
+}
