@@ -10,25 +10,25 @@
   --font-app: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/* Light theme values (Osaka Jade cream and jade) */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --background: #f6f5dd;
+  --foreground: #16241e;
+  --accent: #2b735a;
+  --accent-foreground: #f6f5dd;
+  --muted: #e6e8d3;
+  --muted-foreground: #53685b;
+  --border: #c9d2b8;
 }
 
-/* Dark theme values */
+/* Dark theme values (Osaka Jade) */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #111c18;
+  --foreground: #c1c497;
+  --accent: #71cead;
+  --accent-foreground: #111c18;
+  --muted: #23372b;
+  --muted-foreground: #9fb09a;
+  --border: #214237;
 }

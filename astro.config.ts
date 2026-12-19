@@ -54,7 +54,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: "github-light", dark: "everforest-dark" },
       defaultColor: false,
       wrap: false,
       transformers: [
