@@ -35,6 +35,6 @@ edit in Pages CMS -> commit to main -> build with Astro -> deploy to GitHub Page
 ```
 
 > [!TIP]
-> Use the search icon in the header or the tags page to browse posts by topic.
+> Use the search icon in the header to browse posts by topic.
 
 Thanks for reading!

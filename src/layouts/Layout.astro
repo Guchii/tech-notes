@@ -6,7 +6,6 @@ import config from "@/config";
 import "@/styles/global.css";
 import CustomHead from "@/custom/Head.astro";
 import CustomBodyEnd from "@/custom/BodyEnd.astro";
-import PaperBackground from "@/components/PaperBackground.astro";
 
 type Props = {
   title?: string;
@@ -127,12 +126,9 @@ const rssHref = getAssetPath("rss.xml");
     <CustomHead {title} {description} />
   </head>
   <body
-    class="font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground relative min-h-svh"
+    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
-    <PaperBackground />
-    <div class="relative z-10 flex min-h-svh flex-col">
-      <slot />
-    </div>
+    <slot />
     <script>
       import "@/scripts/theme";
     </script>

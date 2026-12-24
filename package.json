@@ -20,7 +20,6 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
-    "@paper-design/shaders": "0.0.84",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.12",
     "dayjs": "^1.11.23",
