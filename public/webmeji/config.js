@@ -14,7 +14,10 @@ const WEBMEJI_FRAME_BASE = new URL("./capoo/", document.currentScript.src).href;
 const wmFrame = name => `${WEBMEJI_FRAME_BASE}${name}`;
 
 // spawning setup --------------------------------------------------
-window.SPAWNING = [{ id: "webmeji-0", config: "CAPOO_CONFIG" }];
+window.SPAWNING = [
+  { id: "webmeji-0", config: "CAPOO_CONFIG" },
+  { id: "webmeji-1", config: "CAPOO_CONFIG" },
+];
 
 window.CAPOO_CONFIG = {
   ALLOWANCES: ["pet", "drag", "bottom", "top", "left", "right"],

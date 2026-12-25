@@ -105,8 +105,16 @@ class Creature {
     this.containerWidth = parseFloat(containerStyle.width);
     this.containerHeight = parseFloat(containerStyle.height);
 
-    // spawn at random bottom position
-    this.positionX = Math.random() * (window.innerWidth - this.containerWidth);
+    // spawn spread across the bottom so multiple pets don't pile up
+    const slotCount = Math.max(1, window.SPAWNING?.length ?? 1);
+    const slotIndex = Math.max(0, document.querySelectorAll('.webmeji-container').length - 1);
+    const maxX = Math.max(0, window.innerWidth - this.containerWidth);
+    const slotWidth = maxX / slotCount;
+    const jitter = (Math.random() - 0.5) * slotWidth * 0.35;
+    this.positionX = Math.min(
+      maxX,
+      Math.max(0, slotWidth * (slotIndex + 0.5) + jitter)
+    );
     this.positionY = window.innerHeight - this.containerHeight;
 
     this.container.style.left = `${this.positionX}px`;
